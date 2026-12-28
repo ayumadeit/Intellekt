@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050505;
+  --color-bg-secondary: #0D0D0E;
+  --color-surface: rgba(255, 255, 255, 0.045);
+  --color-text: #F5F5F0;
+  --color-text-muted: #8E8E93;
+  --color-lime: #C6FF35;
+  --color-border-subtle: rgba(255, 255, 255, 0.11);
+
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-editorial: "Manrope", -apple-system, sans-serif;
+  --font-dot: "DotGothic16", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #F5F5F0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body {
+    background-color: #050505;
+    color: #F5F5F0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.light,
+  html.light body {
+    background-color: #F4F4F1;
+    color: #0A0A0C;
+  }
+}
+
+/* Apple Liquid Glass Material Utilities (Dark Default) */
+.liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 20px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+.liquid-glass-subtle {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.liquid-glass-dark {
+  background: rgba(12, 12, 14, 0.62);
+  backdrop-filter: blur(30px) saturate(170%);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 60px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* Apple Liquid Glass Material Utilities (Light Mode) */
+html.light .liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  border: 1px solid rgba(10, 10, 12, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 42px -22px rgba(0, 0, 0, 0.18);
+}
+
+html.light .liquid-glass-subtle {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(10, 10, 12, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 26px -18px rgba(0, 0, 0, 0.14);
+}
+
+html.light .liquid-glass-dark {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(10, 10, 12, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 45px -24px rgba(0, 0, 0, 0.16);
+}
+
+/* Light Mode semantic surface & typography harmonization */
+html.light .bg-\[\#050505\],
+html.light .bg-\[\#080808\] {
+  background-color: #F4F4F1 !important;
+}
+
+html.light .bg-\[\#0B0B0B\],
+html.light .bg-\[\#0C0C0C\],
+html.light .bg-\[\#0D0D0D\] {
+  background-color: #ECECE8 !important;
+}
+
+html.light .bg-\[\#111111\],
+html.light .bg-\[\#111113\] {
+  background-color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#171717\] {
+  background-color: #E7E7E2 !important;
+}
+
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.09\],
+html.light .border-white\/\[0\.1\],
+html.light .border-white\/\[0\.11\],
+html.light .border-white\/\[0\.12\],
+html.light .border-white\/\[0\.14\],
+html.light .border-white\/\[0\.15\],
+html.light .border-white\/\[0\.16\] {
+  border-color: rgba(10, 10, 12, 0.1) !important;
+}
+
+html.light .text-\[\#F5F5F0\],
+html.light .text-\[\#F5F5F0\]\/90,
+html.light .text-\[\#F5F5F0\]\/80 {
+  color: #0A0A0C !important;
+}
+
+html.light .text-\[\#D1D1D6\]\/75,
+html.light .text-\[\#D1D1D6\]\/85,
+html.light .text-\[\#D4D4CE\]\/80 {
+  color: #3A3A3C !important;
+}
+
+html.light .text-\[\#929292\],
+html.light .text-\[\#A1A1A6\],
+html.light .text-\[\#8E8E93\],
+html.light .text-\[\#737373\] {
+  color: #5E5E63 !important;
+}
+
+/* Preserve readable white text inside dark image-overlay cards */
+html.light .on-media-dark,
+html.light .on-media-dark .text-\[\#F5F5F0\] {
+  color: #F5F5F0 !important;
+}
+
+html.light .hero-dunes-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 244, 241, 0.72) 0%,
+    rgba(244, 244, 241, 0.56) 50%,
+    rgba(244, 244, 241, 1) 100%
+  ) !important;
+}
+
+html.light .hero-dunes-img {
+  opacity: 0.28 !important;
+  filter: grayscale(100%) brightness(1.12) contrast(0.95);
+}
+
+/* High-contrast lime accent adjustment on porcelain light backgrounds */
+html.light .accent-word-lime {
+  color: #0A0A0C !important;
+  text-decoration: underline;
+  text-decoration-color: #A3E635;
+  text-decoration-thickness: 5px;
+  text-underline-offset: 6px;
+}
+
+/* Deepen standalone lime text labels on light surfaces for crisp contrast */
+html.light .text-\[\#C6FF35\]:not(.on-media-dark .text-\[\#C6FF35\]) {
+  color: #4D7C0F !important;
+}
+
+html.light .on-media-dark .text-\[\#C6FF35\] {
+  color: #C6FF35 !important;
+}
+
+/* Invert primary pill CTA on light mode for crisp Apple feel */
+html.light .bg-\[\#F5F5F0\].text-\[\#050505\],
+html.light .bg-\[\#F5F5F0\].text-\[\#080808\] {
+  background-color: #0A0A0C !important;
+  color: #F5F5F0 !important;
+}
+
+html.light .hover\:bg-white\/\[0\.06\]:hover {
+  background-color: rgba(10, 10, 12, 0.06) !important;
+}
+
+html.light .bg-white\/\[0\.05\],
+html.light .bg-white\/\[0\.04\] {
+  background-color: rgba(10, 10, 12, 0.05) !important;
+}
+
+html.light .dot-matrix-bg {
+  background-image: radial-gradient(rgba(10, 10, 12, 0.085) 1px, transparent 1px);
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 255, 53, 0.55);
+}
+
+/* Subtle Nothing OS dot grid */
+.dot-matrix-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Nothing OS dotted font helper */
+.font-nothing {
+  font-family: "DotGothic16", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
