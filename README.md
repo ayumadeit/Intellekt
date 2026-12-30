@@ -15,6 +15,7 @@
     <img src="https://img.shields.io/badge/TypeScript-5.7-080808?style=flat-square&logo=typescript&logoColor=C6FF35" alt="TypeScript" />
     <img src="https://img.shields.io/badge/Vite-6-080808?style=flat-square&logo=vite&logoColor=C6FF35" alt="Vite 6" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-4-080808?style=flat-square&logo=tailwindcss&logoColor=C6FF35" alt="Tailwind CSS 4" />
+    <img src="https://github.com/ayumadeit/Superstash/actions/workflows/ci.yml/badge.svg" alt="CI" />
   </p>
 </div>
 
@@ -95,6 +96,14 @@ npm run build
 # Preview production build
 npm run preview
 ```
+
+---
+
+## Documentation & Contributing
+
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — Provider adapter, query parser, and design system overview.
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Local workflow and commit conventions.
+- [LICENSE](./LICENSE) — MIT License.
 
 ---
 
