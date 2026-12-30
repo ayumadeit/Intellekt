@@ -3,7 +3,11 @@ import { ArrowUpRight } from 'lucide-react';
 import { SuperstashLogo } from './SuperstashLogo';
 import { CATEGORIES } from '../data/categories';
 
-export function Footer() {
+interface FooterProps {
+  apiConnected?: boolean;
+}
+
+export function Footer({ apiConnected = false }: FooterProps) {
   return (
     <footer className="relative mt-24 border-t border-white/[0.12] bg-[#080808]">
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
@@ -18,7 +22,7 @@ export function Footer() {
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#111111] px-3.5 py-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#C6FF35]" />
               <span className="font-[var(--font-dot)] text-[11px] uppercase tracking-[0.08em] text-[#F5F5F0]">
-                FRONTEND DEMO · PROVIDER-READY
+                {apiConnected ? 'API LIVE · PROVIDER-READY' : 'FRONTEND DEMO · PROVIDER-READY'}
               </span>
             </div>
           </div>

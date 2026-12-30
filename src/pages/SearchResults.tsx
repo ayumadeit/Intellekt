@@ -6,6 +6,7 @@ import { FilterSidebar } from '../components/FilterSidebar';
 import { AssetGrid } from '../components/AssetGrid';
 import { useSearch, DEFAULT_FILTERS } from '../hooks/useSearch';
 import { parseNaturalPrompt } from '../lib/queryParser';
+import { superstashApi } from '../lib/apiClient';
 import type {
   Asset,
   AssetType,
@@ -54,6 +55,30 @@ export function SearchResults({
   const [parsedResult, setParsedResult] = useState<ParsedPromptResult | null>(() =>
     initialAi && initialQ ? parseNaturalPrompt(initialQ) : null
   );
+  const [apiResults, setApiResults] = useState<Asset[] | null>(null);
+  const [apiStatus, setApiStatus] = useState<'local' | 'live'>('local');
+
+  // Query backend API when reachable; gracefully fall back to local dataset
+  useEffect(() => {
+    let active = true;
+    superstashApi
+      .searchAssets(query, filters, 24)
+      .then((res) => {
+        if (!active) return;
+        setApiResults(res.assets);
+        setApiStatus('live');
+      })
+      .catch(() => {
+        if (!active) return;
+        setApiResults(null);
+        setApiStatus('local');
+      });
+    return () => {
+      active = false;
+    };
+  }, [query, filters]);
+
+  const displayedResults = apiResults ?? results;
 
   // Sync URL params on mount / change from Navbar links
   useEffect(() => {
@@ -117,7 +142,7 @@ export function SearchResults({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="font-[var(--font-dot)] text-[11px] uppercase tracking-[0.14em] text-[#C6FF35]">
-                  SEARCH ENGINE · DEMO DATASET
+                  {apiStatus === 'live' ? 'SEARCH ENGINE · API LIVE' : 'SEARCH ENGINE · DEMO DATASET'}
                 </span>
                 <h1 className="mt-1 font-[var(--font-display)] text-2xl font-bold tracking-[-0.03em] text-[#F5F5F0] sm:text-3xl">
                   {query ? (
@@ -132,7 +157,7 @@ export function SearchResults({
 
               <div className="flex items-center gap-2.5">
                 <span className="font-[var(--font-dot)] rounded-full border border-white/[0.12] bg-[#111111] px-3 py-1.5 text-[11px] uppercase tracking-[0.08em] text-[#F5F5F0]">
-                  {results.length} {results.length === 1 ? 'ASSET' : 'ASSETS'}
+                  {displayedResults.length} {displayedResults.length === 1 ? 'ASSET' : 'ASSETS'}
                 </span>
 
                 <button
@@ -264,7 +289,7 @@ export function SearchResults({
           )}
 
           <AssetGrid
-            assets={results}
+            assets={displayedResults}
             isSaved={isSaved}
             onToggleSave={onToggleSave}
             onPreview={onPreview}

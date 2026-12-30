@@ -8,6 +8,7 @@ import type { Asset, UserCollection } from '../types/asset';
 interface CollectionsProps {
   savedIds: string[];
   collections: UserCollection[];
+  apiConnected?: boolean;
   isSaved: (id: string) => boolean;
   onToggleSave: (id: string) => void;
   onPreview: (asset: Asset) => void;
@@ -19,6 +20,7 @@ interface CollectionsProps {
 export function Collections({
   savedIds,
   collections,
+  apiConnected = false,
   isSaved,
   onToggleSave,
   onPreview,
@@ -86,13 +88,15 @@ export function Collections({
         <div className="flex flex-col justify-between gap-6 border-b border-white/[0.1] pb-8 sm:flex-row sm:items-end">
           <div>
             <span className="font-[var(--font-dot)] text-[11px] uppercase tracking-[0.14em] text-[#C6FF35]">
-              PERSONAL ARCHIVE · LOCALSTORAGE
+              {apiConnected ? 'PERSONAL ARCHIVE · API SYNCED' : 'PERSONAL ARCHIVE · LOCALSTORAGE'}
             </span>
             <h1 className="mt-2 font-[var(--font-display)] text-4xl font-bold tracking-[-0.04em] text-[#F5F5F0] sm:text-5xl">
               Your stash<span className="text-[#C6FF35]">.</span>
             </h1>
             <p className="mt-2 max-w-lg text-sm text-[#929292]">
-              Organize bookmarked assets into focused boards. Everything persists locally in your browser.
+              {apiConnected
+                ? 'Organize bookmarked assets into focused boards. Synced live with the Superstash API.'
+                : 'Organize bookmarked assets into focused boards. Everything persists locally in your browser.'}
             </p>
           </div>
 

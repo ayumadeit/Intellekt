@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { UserCollection } from '../types/asset';
 import { createId } from '../lib/utils';
+import { superstashApi } from '../lib/apiClient';
 
 const BOOKMARKS_KEY = 'superstash.bookmarks.v1';
 const COLLECTIONS_KEY = 'superstash.collections.v1';
@@ -83,18 +84,48 @@ export function useBookmarks() {
     }
   }, [collections]);
 
+  const [apiConnected, setApiConnected] = useState(false);
+
+  // Hydrate from backend API when running; silently fall back to localStorage otherwise
+  useEffect(() => {
+    let active = true;
+    Promise.all([superstashApi.getBookmarks(), superstashApi.getCollections()])
+      .then(([bm, cols]) => {
+        if (!active) return;
+        if (Array.isArray(bm.bookmarks)) setSavedIds(bm.bookmarks);
+        if (Array.isArray(cols.collections)) setCollections(cols.collections);
+        setApiConnected(true);
+      })
+      .catch(() => {
+        if (active) setApiConnected(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const isSaved = useCallback(
     (assetId: string) => savedIds.includes(assetId),
     [savedIds]
   );
 
-  const toggleSave = useCallback((assetId: string) => {
-    setSavedIds((prev) =>
-      prev.includes(assetId)
-        ? prev.filter((id) => id !== assetId)
-        : [assetId, ...prev]
-    );
-  }, []);
+  const toggleSave = useCallback(
+    (assetId: string) => {
+      setSavedIds((prev) => {
+        const removing = prev.includes(assetId);
+        if (apiConnected) {
+          (removing
+            ? superstashApi.removeBookmark(assetId)
+            : superstashApi.addBookmark(assetId)
+          ).catch(() => {});
+        }
+        return removing
+          ? prev.filter((id) => id !== assetId)
+          : [assetId, ...prev];
+      });
+    },
+    [apiConnected]
+  );
 
   const createCollection = useCallback((name: string, description = '') => {
     const trimmed = name.trim();
@@ -158,6 +189,7 @@ export function useBookmarks() {
   return {
     savedIds,
     collections,
+    apiConnected,
     isSaved,
     toggleSave,
     createCollection,

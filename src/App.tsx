@@ -25,6 +25,7 @@ function AppShell() {
   const {
     savedIds,
     collections,
+    apiConnected,
     isSaved,
     toggleSave,
     createCollection,
@@ -78,6 +79,7 @@ function AppShell() {
                   <Collections
                     savedIds={savedIds}
                     collections={collections}
+                    apiConnected={apiConnected}
                     isSaved={isSaved}
                     onToggleSave={toggleSave}
                     onPreview={setPreviewAsset}
@@ -104,7 +106,7 @@ function AppShell() {
         </AnimatePresence>
       </main>
 
-      <Footer />
+      <Footer apiConnected={apiConnected} />
 
       <AssetPreview
         asset={previewAsset}
