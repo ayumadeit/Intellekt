@@ -42,13 +42,15 @@ export async function runAggregatedSearch(
 
   const combined: Asset[] = [];
   const providersUsed: string[] = [];
+  let hadProviderError = false;
 
   settled.forEach((result, idx) => {
-    const id = activeProviders[idx].getStatus().id;
+    const id = activeProviders[idx].getStatus().name;
     if (result.status === 'fulfilled') {
       combined.push(...result.value);
-      providersUsed.push(id);
+      if (result.value.length > 0) providersUsed.push(id);
     } else {
+      hadProviderError = true;
       console.warn(`[search] Provider ${id} failed:`, result.reason);
     }
   });
@@ -95,11 +97,14 @@ export async function runAggregatedSearch(
   }
 
   const sliced = sorted.slice(0, limit);
-  searchCache.set(cacheKey, {
-    expiresAt: now + CACHE_TTL_MS,
-    assets: sliced,
-    providersUsed,
-  });
+  // Only cache when upstream calls succeeded and returned results (never cache transient 429 empties)
+  if (!hadProviderError && sliced.length > 0) {
+    searchCache.set(cacheKey, {
+      expiresAt: now + CACHE_TTL_MS,
+      assets: sliced,
+      providersUsed,
+    });
+  }
 
   return {
     assets: sliced,
