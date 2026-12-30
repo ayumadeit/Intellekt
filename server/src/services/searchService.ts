@@ -40,20 +40,31 @@ export async function runAggregatedSearch(
     activeProviders.map((provider) => provider.search({ query, filters, limit }))
   );
 
-  const combined: Asset[] = [];
+  const buckets: Asset[][] = [];
   const providersUsed: string[] = [];
   let hadProviderError = false;
 
   settled.forEach((result, idx) => {
     const id = activeProviders[idx].getStatus().name;
     if (result.status === 'fulfilled') {
-      combined.push(...result.value);
-      if (result.value.length > 0) providersUsed.push(id);
+      if (result.value.length > 0) {
+        buckets.push(result.value);
+        providersUsed.push(id);
+      }
     } else {
       hadProviderError = true;
       console.warn(`[search] Provider ${id} failed:`, result.reason);
     }
   });
+
+  // Round-robin interleave so results showcase all active providers immediately
+  const combined: Asset[] = [];
+  const maxLen = buckets.reduce((max, b) => Math.max(max, b.length), 0);
+  for (let i = 0; i < maxLen; i++) {
+    for (const bucket of buckets) {
+      if (i < bucket.length) combined.push(bucket[i]);
+    }
+  }
 
   const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
 
@@ -92,8 +103,6 @@ export async function runAggregatedSearch(
     sorted.sort((a, b) => b.popularity - a.popularity);
   } else if (filters.sort === 'recent') {
     sorted.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
-  } else {
-    sorted.sort((a, b) => b.popularity - a.popularity);
   }
 
   const sliced = sorted.slice(0, limit);

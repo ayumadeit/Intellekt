@@ -40,7 +40,7 @@ function stripHtml(raw = ''): string {
 export const wikimediaProvider: ProviderAdapter = {
   getStatus(): ProviderStatus {
     return {
-      id: 'openverse', // kept compatible with existing ProviderId union in API/UI
+      id: 'wikimedia',
       name: 'Wikimedia Commons',
       status: 'active',
       requiresApiKey: false,
@@ -105,7 +105,7 @@ export const wikimediaProvider: ProviderAdapter = {
         description: description.slice(0, 220),
         type: 'photos',
         categoryLabel: 'Commons',
-        provider: 'openverse',
+        provider: 'wikimedia',
         providerLabel: 'Wikimedia Commons',
         isDemo: false,
         author: author.slice(0, 60),

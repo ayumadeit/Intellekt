@@ -22,9 +22,16 @@ export type SortOption = 'relevance' | 'popular' | 'recent';
 
 export type ProviderId =
   | 'superstash-demo'
+  | 'wikimedia'
+  | 'openverse'
+  | 'aic'
+  | 'met'
+  | 'cleveland'
+  | 'nasa'
+  | 'iconify'
+  | 'loc'
   | 'pexels'
   | 'pixabay'
-  | 'openverse'
   | 'unsplash';
 
 export interface Asset {

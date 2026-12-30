@@ -62,7 +62,7 @@ export function SearchResults({
   useEffect(() => {
     let active = true;
     superstashApi
-      .searchAssets(query, filters, 24)
+      .searchAssets(query, filters, 36)
       .then((res) => {
         if (!active) return;
         setApiResults(res.assets);

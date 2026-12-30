@@ -21,11 +21,25 @@ const searchQuerySchema = z.object({
     .optional()
     .default('all'),
   provider: z
-    .enum(['all', 'superstash-demo', 'pexels', 'pixabay', 'openverse', 'unsplash'])
+    .enum([
+      'all',
+      'superstash-demo',
+      'wikimedia',
+      'openverse',
+      'aic',
+      'met',
+      'cleveland',
+      'nasa',
+      'iconify',
+      'loc',
+      'pexels',
+      'pixabay',
+      'unsplash',
+    ])
     .optional()
     .default('all'),
   sort: z.enum(['relevance', 'popular', 'recent']).optional().default('relevance'),
-  limit: z.coerce.number().int().min(1).max(60).optional().default(24),
+  limit: z.coerce.number().int().min(1).max(60).optional().default(36),
   live: z.enum(['true', 'false']).optional().default('true'),
 });
 
