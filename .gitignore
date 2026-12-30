@@ -6,4 +6,5 @@ dist-ssr/
 Thumbs.db
 .env
 .env.*
+!.env.example
 *.tsbuildinfo
