@@ -102,6 +102,9 @@ npm run preview
 ## Documentation & Contributing
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — Provider adapter, query parser, and design system overview.
+- [API.md](./API.md) — REST endpoint reference for the Express backend.
+- [DEPLOYMENT.md](./DEPLOYMENT.md) — Hosting guide for Vercel and Node API platforms.
+- [CHANGELOG.md](./CHANGELOG.md) — Version history from MVP to 12 real providers.
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — Local workflow and commit conventions.
 - [LICENSE](./LICENSE) — MIT License.
 
